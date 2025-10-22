@@ -1,0 +1,98 @@
+.header {
+  background: #2c3e50;
+  color: white;
+  padding: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    
+    img {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+    }
+    
+    span {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  
+  .navLink {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  .userAvatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #3498db;
+  }
+  
+  .username {
+    font-weight: 500;
+    color: #ecf0f1;
+  }
+}
+
+.logoutButton {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  
+  &:hover {
+    background: #c0392b;
+  }
+}

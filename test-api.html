@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    
+    <h2>Test Create User</h2>
+    <button onclick="testCreateUser()">Test Create User</button>
+    <div id="result"></div>
+    
+    <h2>Test Get Users</h2>
+    <button onclick="testGetUsers()">Test Get Users</button>
+    <div id="users-result"></div>
+
+    <script>
+        async function testCreateUser() {
+            const userData = {
+                username: "Test User",
+                role: "user",
+                department: "IT",
+                address: "Test Address",
+                avatar: "https://via.placeholder.com/150/FF0000/FFFFFF?text=TU"
+            };
+
+            try {
+                const response = await fetch('http://localhost:3001/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData),
+                });
+
+                const result = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h3>Success!</h3>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h3>Error!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        async function testGetUsers() {
+            try {
+                const response = await fetch('http://localhost:3001/users?_page=1&_limit=5');
+                const data = await response.json();
+                const totalCount = response.headers.get('X-Total-Count');
+                
+                document.getElementById('users-result').innerHTML = `
+                    <h3>Users (Total: ${totalCount})</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('users-result').innerHTML = `
+                    <h3>Error!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+
+

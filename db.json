@@ -1,0 +1,68 @@
+{
+  "users": [
+    {
+      "id": "9",
+      "username": "23020691@vnu.edu.vn",
+      "role": "admin",
+      "department": "IT",
+      "address": "jjnjn",
+      "avatar": "https://toigingiuvedep.vn/wp-content/uploads/2021/06/hinh-anh-anime-cute.jpg"
+    },
+    {
+      "id": "11",
+      "username": "nguyen",
+      "role": "user",
+      "department": "IT",
+      "address": "jjnjn@gm.nm",
+      "avatar": "https://tse2.mm.bing.net/th/id/OIP.dxE6P8Y1HHuuvJfZJSrV2wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "12",
+      "username": "nguyen",
+      "role": "admin",
+      "department": "HR",
+      "address": "jjnjn@gm.nm",
+      "avatar": "https://tse2.mm.bing.net/th/id/OIP.dxE6P8Y1HHuuvJfZJSrV2wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "13",
+      "username": "nguyen2",
+      "role": "admin",
+      "department": "IT",
+      "address": "jjnjn@gm.nm",
+      "avatar": "https://tse2.mm.bing.net/th/id/OIP.dxE6P8Y1HHuuvJfZJSrV2wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "14",
+      "username": "nguyen2",
+      "role": "admin",
+      "department": "IT",
+      "address": "jjnjn@gm.nm",
+      "avatar": "https://tse2.mm.bing.net/th/id/OIP.dxE6P8Y1HHuuvJfZJSrV2wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "15",
+      "username": "nguyen2",
+      "role": "admin",
+      "department": "IT",
+      "address": "jjnjn@gm.nm",
+      "avatar": "https://tse2.mm.bing.net/th/id/OIP.dxE6P8Y1HHuuvJfZJSrV2wHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": "16",
+      "username": "Nguyen",
+      "role": "admin",
+      "department": "IT",
+      "address": "Test Address",
+      "avatar": "https://via.placeholder.com/150/FF0000/FFFFFF?text=TU"
+    },
+    {
+      "id": "17",
+      "username": "Nguyen Duc Nguyen",
+      "role": "developer",
+      "department": "IT",
+      "address": "Test Address",
+      "avatar": "https://img.thuthuatphanmem.vn/uploads/2018/09/22/hinh-anh-vui-day-co-phai-la-con-trai-cua-mr-bean_120621630.jpg"
+    }
+  ]
+}

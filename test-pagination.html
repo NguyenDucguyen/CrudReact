@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagination Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .result { margin: 20px 0; padding: 15px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .pagination { margin: 20px 0; }
+        .page-btn { padding: 8px 12px; margin: 5px; border: 1px solid #ddd; background: white; cursor: pointer; }
+        .page-btn.active { background: #007bff; color: white; }
+        .page-btn:hover:not(.active) { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Pagination Test</h1>
+    
+    <div>
+        <label>Page Size:</label>
+        <select id="pageSize" onchange="changePageSize()">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+        </select>
+    </div>
+    
+    <div>
+        <button onclick="loadUsers(1)">Load Page 1</button>
+        <button onclick="loadUsers(2)">Load Page 2</button>
+        <button onclick="loadUsers(3)">Load Page 3</button>
+        <button onclick="loadUsers(4)">Load Page 4</button>
+    </div>
+    
+    <div id="pagination" class="pagination"></div>
+    
+    <div id="result"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001';
+        let currentPage = 1;
+        let pageSize = 10;
+        let totalPages = 0;
+        let totalCount = 0;
+
+        function showResult(content, isSuccess = true) {
+            const element = document.getElementById('result');
+            element.innerHTML = content;
+            element.className = `result ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        function showPagination() {
+            const paginationDiv = document.getElementById('pagination');
+            let html = '<h3>📄 Pagination Controls:</h3>';
+            
+            if (totalPages > 1) {
+                // Previous button
+                html += `<button class="page-btn" onclick="loadUsers(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← Previous</button>`;
+                
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    const activeClass = i === currentPage ? 'active' : '';
+                    html += `<button class="page-btn ${activeClass}" onclick="loadUsers(${i})">${i}</button>`;
+                }
+                
+                // Next button
+                html += `<button class="page-btn" onclick="loadUsers(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>`;
+            }
+            
+            paginationDiv.innerHTML = html;
+        }
+
+        async function loadUsers(page) {
+            try {
+                currentPage = page;
+                showResult('Loading...', true);
+                
+                const response = await fetch(`${API_BASE}/users?_page=${page}&_limit=${pageSize}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                const totalCountHeader = response.headers.get('X-Total-Count');
+                const currentPageHeader = response.headers.get('X-Page');
+                const currentLimitHeader = response.headers.get('X-Limit');
+                const totalPagesHeader = response.headers.get('X-Total-Pages');
+                
+                totalCount = parseInt(totalCountHeader) || 0;
+                totalPages = parseInt(totalPagesHeader) || 0;
+                
+                const startIndex = (page - 1) * pageSize + 1;
+                const endIndex = Math.min(page * pageSize, totalCount);
+                
+                showResult(`
+                    <h3>✅ Users Loaded Successfully!</h3>
+                    <p><strong>Page:</strong> ${page} of ${totalPages}</p>
+                    <p><strong>Showing:</strong> Users ${startIndex} to ${endIndex} of ${totalCount}</p>
+                    <p><strong>Users on this page:</strong> ${data.length}</p>
+                    <h4>Headers:</h4>
+                    <pre>X-Total-Count: ${totalCountHeader}
+X-Page: ${currentPageHeader}
+X-Limit: ${currentLimitHeader}
+X-Total-Pages: ${totalPagesHeader}</pre>
+                    <h4>Users:</h4>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `);
+                
+                showPagination();
+                
+            } catch (error) {
+                showResult(`
+                    <h3>❌ Failed to Load Users!</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>Make sure the server is running on port 3001</p>
+                `, false);
+            }
+        }
+
+        function changePageSize() {
+            pageSize = parseInt(document.getElementById('pageSize').value);
+            currentPage = 1;
+            loadUsers(1);
+        }
+
+        // Auto-load first page when page loads
+        window.onload = function() {
+            setTimeout(() => loadUsers(1), 1000);
+        };
+    </script>
+</body>
+</html>
